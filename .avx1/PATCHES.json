@@ -130,5 +130,10 @@
     "prior_candidate": "afa3f0f59b123ac7027f29205337e221c519f9dc",
     "verification": "167 stock timeline/Markdown cases pass and changed-source analysis is clean after materializing exact pinned Mermaid/KaTeX submodules. Original withdrawn fixture retained in prior Git history and maintenance evidence; its160-paragraph case still fails the completed-extent invariant on both synthetic iOS/Android variants against upstream behavior. No real-device or frame-time acceptance.",
     "known_limitation": "Upstream long-chat provisional extent/scrollbar instability remains open. Do not hide that failure behind stock-suite success or reintroduce an unaccepted estimate cache as a speed fix."
+  },
+  {
+    "id": "APK-1231",
+    "description": "Reuse PCM and Silero/ONNX buffers across audio frames and release native allocations on failure. Run the upstream PCM framing and Silero context tests in targeted CI.",
+    "url": "https://github.com/cogwheel0/conduit/pull/1231"
   }
 ]

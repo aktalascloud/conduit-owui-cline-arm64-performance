@@ -173,6 +173,8 @@ def build_conduit(package, manifest, channel):
             'test/features/chat/voice_mode',
             'test/features/chat/widgets/chat_timeline_viewport_test.dart',
             'test/shared/widgets/markdown/markdown_compile_service_test.dart',
+            'test/third_party/vad_iterator_test.dart',
+            'test/third_party/vad_silero_v5_context_test.dart',
         ]
         checks = {
             'mode': 'targeted',
