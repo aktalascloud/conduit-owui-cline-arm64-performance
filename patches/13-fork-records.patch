@@ -1,9 +1,9 @@
 diff --git a/.avx1/PATCHES.json b/.avx1/PATCHES.json
 new file mode 100644
-index 0000000000000000000000000000000000000000..b8a5314b39db60efd205b42a51ffb9274429f196
+index 0000000000000000000000000000000000000000..287094a4e0ceb68c9fe7cf2ca965c9c8589dbe43
 --- /dev/null
 +++ b/.avx1/PATCHES.json
-@@ -0,0 +1,134 @@
+@@ -0,0 +1,139 @@
 +[
 +  {
 +    "id": "APK-001",
@@ -136,6 +136,11 @@ index 0000000000000000000000000000000000000000..b8a5314b39db60efd205b42a51ffb927
 +    "prior_candidate": "afa3f0f59b123ac7027f29205337e221c519f9dc",
 +    "verification": "167 stock timeline/Markdown cases pass and changed-source analysis is clean after materializing exact pinned Mermaid/KaTeX submodules. Original withdrawn fixture retained in prior Git history and maintenance evidence; its160-paragraph case still fails the completed-extent invariant on both synthetic iOS/Android variants against upstream behavior. No real-device or frame-time acceptance.",
 +    "known_limitation": "Upstream long-chat provisional extent/scrollbar instability remains open. Do not hide that failure behind stock-suite success or reintroduce an unaccepted estimate cache as a speed fix."
++  },
++  {
++    "id": "APK-1231",
++    "description": "Reuse PCM and Silero/ONNX buffers across audio frames and release native allocations on failure. Run the upstream PCM framing and Silero context tests in targeted CI.",
++    "url": "https://github.com/cogwheel0/conduit/pull/1231"
 +  }
 +]
 diff --git a/.avx1/measurements/latest.json b/.avx1/measurements/latest.json
