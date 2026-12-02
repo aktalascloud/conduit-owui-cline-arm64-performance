@@ -1,9 +1,9 @@
 diff --git a/.avx1/PATCHES.json b/.avx1/PATCHES.json
 new file mode 100644
-index 0000000000000000000000000000000000000000..287094a4e0ceb68c9fe7cf2ca965c9c8589dbe43
+index 0000000000000000000000000000000000000000..0b8cb53e09f92fda56b78e441b59d89fb01d5fda
 --- /dev/null
 +++ b/.avx1/PATCHES.json
-@@ -0,0 +1,139 @@
+@@ -0,0 +1,145 @@
 +[
 +  {
 +    "id": "APK-001",
@@ -141,6 +141,12 @@ index 0000000000000000000000000000000000000000..287094a4e0ceb68c9fe7cf2ca965c9c8
 +    "id": "APK-1231",
 +    "description": "Reuse PCM and Silero/ONNX buffers across audio frames and release native allocations on failure. Run the upstream PCM framing and Silero context tests in targeted CI.",
 +    "url": "https://github.com/cogwheel0/conduit/pull/1231"
++  },
++  {
++    "id": "APK-ONNX-SOURCE-MIRROR",
++    "description": "Fetch the same pinned ONNX Runtime 1.22.0 commit from the Intel fork when the official Git repository is unavailable. Keep existing compiler, cache and ABI checks and record the actual mirror in the manifest.",
++    "url": "https://github.com/intel/onnxruntime/commit/f217402897f40ebba457e2421bc0a4702771968e",
++    "verification": "The official endpoint returned HTTP 404. Git fetch dry-run from Intel and GitHub commit metadata verified the same signed Git object and tree."
 +  }
 +]
 diff --git a/.avx1/measurements/latest.json b/.avx1/measurements/latest.json

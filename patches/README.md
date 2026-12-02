@@ -5,7 +5,7 @@ Only currently applied maintainer differences from the exact official baseline a
 Mainstream-only commits, rejected proposals and reverted experiments are excluded.
 Коммиты самого mainstream, неприменённые предложения и отменённые эксперименты исключены.
 
-Official baseline: `c1372fc9eead16c5cf2f2f2d5f508fae81f2552e`. Downstream snapshot: `faf0fac6893cbd782383a730f878ce95b0a33e40`.
+Official baseline: `c1372fc9eead16c5cf2f2f2d5f508fae81f2552e`. Downstream snapshot: `9e038f2fdbb1c9720d94c40fb78a80fd5a384e8f`.
 Patches are already applied in this fork. Apply `series` only to a clean checkout of that exact baseline.
 В этом форке патчи уже применены. `series` предназначен только для чистого checkout указанной базы.
 Apply the numbered patches in the order listed in `series`. Each row describes one topic.

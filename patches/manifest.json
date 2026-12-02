@@ -4,8 +4,8 @@
   "ownership": "applied-downstream-only",
   "project": "conduit",
   "upstream": "c1372fc9eead16c5cf2f2f2d5f508fae81f2552e",
-  "snapshot_source": "faf0fac6893cbd782383a730f878ce95b0a33e40",
-  "downstream_tree_without_patches": "f3737edb2804a85a394a816732c92b99cb8d84a7",
+  "snapshot_source": "9e038f2fdbb1c9720d94c40fb78a80fd5a384e8f",
+  "downstream_tree_without_patches": "b12ca7d2028fdbd36c93222c40470f026cbcfdc3",
   "groups": [
     {
       "patch": "01-vad-buffers.patch",
@@ -148,7 +148,7 @@
         ".avx1/test_native_sqlite.py",
         ".avx1/test_terminal.py"
       ],
-      "sha256": "70fddce5aeddb73f43f8f04ba1cf147e550afe7693a6fef694f47fd50a74a4c2"
+      "sha256": "506db73c851fba27c28c5b4fa5929e5e411a78ec0273b66fc2298a05307e8ef5"
     },
     {
       "patch": "09-android-package.patch",
@@ -206,7 +206,7 @@
         ".avx1/PATCHES.json",
         ".avx1/measurements/latest.json"
       ],
-      "sha256": "a0c0b2f53e1d1c2f5880404c20f449d027237f8fdfa461e201978af7562c7b3e"
+      "sha256": "9a08a9fde7c8132e1fa1c25d4ec3fb2f00b565b2566b3d4309670bdd57b4bd42"
     },
     {
       "patch": "14-runtime.patch",
@@ -233,16 +233,16 @@
     "05-provider-compatibility.patch": "2f579a997fe23e6723576b3684e1289b6216f1335462d1e0a1b3d087c4b7ed74",
     "06-chat-persistence.patch": "8038d84f8606bc60a755585286a647efc786dcd0e36cb13e9c1277cafadef7a5",
     "07-localization.patch": "47c248d21688f178787aedb452ae3c57564731024b4a65ae290353214d832f8b",
-    "08-arm64-native.patch": "70fddce5aeddb73f43f8f04ba1cf147e550afe7693a6fef694f47fd50a74a4c2",
+    "08-arm64-native.patch": "506db73c851fba27c28c5b4fa5929e5e411a78ec0273b66fc2298a05307e8ef5",
     "09-android-package.patch": "ee00286a194d4b6516e7e07060b6d1eb159b265eeb7034c4844e5d3e47a932e3",
     "10-portable-install.patch": "a5f4c34a7c7c47f8f56c4bebdee4b03422237c66a6b0445f57c1f5d3aceeb4c9",
     "11-ci-build.patch": "f05ed40edbaade47491a77989dc3d6958e686336a58cf5bc633293b6c2f49c15",
     "12-project-docs.patch": "7585cb75b88908bc301e5982a401a877077b74628ecc1c5aeebe3fb0ef9e3616",
-    "13-fork-records.patch": "a0c0b2f53e1d1c2f5880404c20f449d027237f8fdfa461e201978af7562c7b3e",
+    "13-fork-records.patch": "9a08a9fde7c8132e1fa1c25d4ec3fb2f00b565b2566b3d4309670bdd57b4bd42",
     "14-runtime.patch": "d2466b6b24dfe5ae2b2d0d55b179896c62e4336123915d1c3df83cc5a381b7ed",
     "15-build.patch": "14b477974a5d3d9d888d1318c877370903eb26a46aebabd39f612bf08238f523",
     ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
     "series": "8b3235ed1fc877adc106c50b119c3cdba27d2c95c392595e6165809f11b44923",
-    "README.md": "86a386f6e9ec86b5152cf8bb3ffe4da3ab9a7cdb83981747418dd02aecd88c7b"
+    "README.md": "187a82dc17bcede50d08ba35c046b12aa4594cedc3118d976bf9b579cf4ef612"
   }
 }
