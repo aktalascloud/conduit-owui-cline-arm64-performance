@@ -212,10 +212,26 @@ def jni_native(receipt):
 def onnx_native(receipt):
     pin=policy()['onnx'];source=NATIVE/'onnxruntime'
     if not source.exists():
-        run('git','clone','--depth','1','--branch',pin['tag'],'--recurse-submodules','--shallow-submodules',pin['repository'],source)
+        run('git','init',source)
+    if not (source/'tools/ci_build/build.py').is_file():
+        repository = pin['repository']
+        try:
+            run('git','fetch','--depth','1','--no-tags',repository,pin['commit'],cwd=source)
+        except subprocess.CalledProcessError:
+            # The official repository currently returns 404. Fetch only the same signed commit.
+            repository = 'https://github.com/intel/onnxruntime.git'
+            run('git','fetch','--depth','1','--no-tags',repository,pin['commit'],cwd=source)
+        if run('git','rev-parse','FETCH_HEAD',cwd=source,capture=True).stdout.strip()!=pin['commit']:
+            raise RuntimeError('ONNX fetch differs from the pinned commit')
+        run('git','config','remote.origin.url',repository,cwd=source)
+        run('git','checkout','--detach','FETCH_HEAD',cwd=source)
     if run('git','rev-parse','HEAD',cwd=source,capture=True).stdout.strip()!=pin['commit']:
         raise RuntimeError('ONNX source differs from the pinned commit')
+    run('git','submodule','update','--init','--recursive','--depth','1',cwd=source)
     run('git','diff','--exit-code',cwd=source)
+    source_repository = run('git','remote','get-url','origin',cwd=source,capture=True).stdout.strip()
+    if source_repository not in (pin['repository'], 'https://github.com/intel/onnxruntime.git'):
+        raise RuntimeError('Unexpected ONNX source origin')
     # The historical GitLab ZIP no longer matches the immutable ORT deps hash.
     # Fetch the identical upstream Git commit via its mirror, retaining source identity.
     eigen_pin=policy()['eigen'];eigen=NATIVE/'eigen'
@@ -262,7 +278,7 @@ def onnx_native(receipt):
         if not required or not required.issubset(symbols(target,tools)):
             raise RuntimeError('ONNX public API/JNI exports changed: '+name)
         replacements['jni/arm64-v8a/'+name]=target.read_bytes()
-        receipt[name]={'kind':'source-built','version':pin['version'],'source':pin['repository'],
+        receipt[name]={'kind':'source-built','version':pin['version'],'source':source_repository,'official_source':pin['repository'],
                        'source_commit':pin['commit'],'compile_flags':FLAGS,'link_flags':LINK,
                        'compiler_command_evidence':compiler_evidence,'qualified_binary_cache':cache,
                        'providers':['CPU','NNAPI','XNNPACK'],'full_operator_build':True,
