@@ -10,3 +10,85 @@ index 26420c5a2e47abd68599d6d444d9698758bb4411..7d875572954da12fe903f5e76d925ec8
    'codex': 'Codex',
    'cursor': 'Cursor',
    'gemini': 'Gemini CLI',
+diff --git a/packages/conduit_markdown/lib/src/math_spans.dart b/packages/conduit_markdown/lib/src/math_spans.dart
+index b952d9d9f5f511255c22d19dfe7a9a4a2ec7813a..4c9885173a6384c9aeaa0079b7a368116ec178bc 100644
+--- a/packages/conduit_markdown/lib/src/math_spans.dart
++++ b/packages/conduit_markdown/lib/src/math_spans.dart
+@@ -188,39 +188,47 @@ final class MathTokenizer {
+     if (!mayContainMath(content)) return content;
+     var result = content;
+ 
+-    result = result.replaceAllMapped(_bracketBlockPattern, (match) {
+-      final key = _record(
+-        match,
+-        tex: match.group(1)!.trim(),
+-        delimiter: MathDelimiter.bracket,
+-      );
+-      return '\n\n$key\n\n';
+-    });
++    if (result.contains(r'\[')) {
++      result = result.replaceAllMapped(_bracketBlockPattern, (match) {
++        final key = _record(
++          match,
++          tex: match.group(1)!.trim(),
++          delimiter: MathDelimiter.bracket,
++        );
++        return '\n\n$key\n\n';
++      });
++    }
+ 
+-    result = result.replaceAllMapped(_dollarBlockPattern, (match) {
+-      final key = _record(
+-        match,
+-        tex: match.group(1)!.trim(),
+-        delimiter: MathDelimiter.doubleDollar,
+-      );
+-      return '\n\n$key\n\n';
+-    });
++    if (result.contains(r'$$')) {
++      result = result.replaceAllMapped(_dollarBlockPattern, (match) {
++        final key = _record(
++          match,
++          tex: match.group(1)!.trim(),
++          delimiter: MathDelimiter.doubleDollar,
++        );
++        return '\n\n$key\n\n';
++      });
++    }
+ 
+-    result = result.replaceAllMapped(_parenInlinePattern, (match) {
+-      return _record(
+-        match,
+-        tex: match.group(1)!.trim(),
+-        delimiter: MathDelimiter.parenthesis,
+-      );
+-    });
++    if (result.contains(r'\(')) {
++      result = result.replaceAllMapped(_parenInlinePattern, (match) {
++        return _record(
++          match,
++          tex: match.group(1)!.trim(),
++          delimiter: MathDelimiter.parenthesis,
++        );
++      });
++    }
+ 
+-    result = result.replaceAllMapped(_dollarInlinePattern, (match) {
+-      return _record(
+-        match,
+-        tex: match.group(1)!,
+-        delimiter: MathDelimiter.dollar,
+-      );
+-    });
++    if (result.contains(r'$')) {
++      result = result.replaceAllMapped(_dollarInlinePattern, (match) {
++        return _record(
++          match,
++          tex: match.group(1)!,
++          delimiter: MathDelimiter.dollar,
++        );
++      });
++    }
+ 
+     return result;
+   }
