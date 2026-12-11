@@ -4,8 +4,8 @@
   "ownership": "applied-downstream-only",
   "project": "conduit",
   "upstream": "c1372fc9eead16c5cf2f2f2d5f508fae81f2552e",
-  "snapshot_source": "d1a64c84e5faa9bc0319d2ece28c3ce26c0b6c49",
-  "downstream_tree_without_patches": "2926065b014b4248ef9fedde442e9a9cb0f8ecbf",
+  "snapshot_source": "e61cc59e93c5a2f5a271f3c45f7ceba258b00440",
+  "downstream_tree_without_patches": "1e3e1a55a56ef101793901e1da73091c51bc4099",
   "groups": [
     {
       "patch": "01-vad-buffers.patch",
@@ -189,7 +189,7 @@
         ".github/workflows/avx1-build.yml",
         ".gitignore"
       ],
-      "sha256": "0426dd0a01764f7ac1d4cdd81d261ad834146e9856cb055c448ab584a0bf96f2"
+      "sha256": "a4753be8e4d8b42c2aed74bdc691688b670ca3177bd277f58218b0e4d5f75a69"
     },
     {
       "patch": "12-project-docs.patch",
@@ -206,16 +206,17 @@
         ".avx1/PATCHES.json",
         ".avx1/measurements/latest.json"
       ],
-      "sha256": "554a0ba8e6e26104ea4ccaddd1e2bdab9dc7c26a2549239098d5b8ec8d378e3d"
+      "sha256": "6bd578ae257f6c194d5677bcf32af93ee2d51d63d906479af652bdc776e05820"
     },
     {
       "patch": "14-runtime.patch",
       "description": "Local runtime, integration, security, dependency and platform adaptations / Наши изменения работы, интеграций, безопасности и платформ.",
       "paths": [
         "packages/conduit_core/lib/features/terminal/models/terminal_agent_model.dart",
+        "packages/conduit_markdown/lib/src/markdown_preprocessor.dart",
         "packages/conduit_markdown/lib/src/math_spans.dart"
       ],
-      "sha256": "c16c2814c8f65d0d73eb37b790fba61a95312b00470fc06627b68728b8926b39"
+      "sha256": "16020b7d78450344b4e1bd09d33fc86c0da27489c968889f130dda0ceafcd858"
     },
     {
       "patch": "15-build.patch",
@@ -224,6 +225,14 @@
         ".avx1/check_removed_integration.py"
       ],
       "sha256": "14b477974a5d3d9d888d1318c877370903eb26a46aebabd39f612bf08238f523"
+    },
+    {
+      "patch": "16-tests.patch",
+      "description": "Our regressions and adaptations of upstream fixtures / Наши регрессии и адаптации тестов.",
+      "paths": [
+        "test/shared/widgets/markdown/markdown_preprocessor_test.dart"
+      ],
+      "sha256": "563f984780cefbd1ea3a2e3a76b817b3b69ba03cbe4e1a89bb86fb30fdaac39f"
     }
   ],
   "files": {
@@ -237,13 +246,14 @@
     "08-arm64-native.patch": "506db73c851fba27c28c5b4fa5929e5e411a78ec0273b66fc2298a05307e8ef5",
     "09-android-package.patch": "ee00286a194d4b6516e7e07060b6d1eb159b265eeb7034c4844e5d3e47a932e3",
     "10-portable-install.patch": "a5f4c34a7c7c47f8f56c4bebdee4b03422237c66a6b0445f57c1f5d3aceeb4c9",
-    "11-ci-build.patch": "0426dd0a01764f7ac1d4cdd81d261ad834146e9856cb055c448ab584a0bf96f2",
+    "11-ci-build.patch": "a4753be8e4d8b42c2aed74bdc691688b670ca3177bd277f58218b0e4d5f75a69",
     "12-project-docs.patch": "7585cb75b88908bc301e5982a401a877077b74628ecc1c5aeebe3fb0ef9e3616",
-    "13-fork-records.patch": "554a0ba8e6e26104ea4ccaddd1e2bdab9dc7c26a2549239098d5b8ec8d378e3d",
-    "14-runtime.patch": "c16c2814c8f65d0d73eb37b790fba61a95312b00470fc06627b68728b8926b39",
+    "13-fork-records.patch": "6bd578ae257f6c194d5677bcf32af93ee2d51d63d906479af652bdc776e05820",
+    "14-runtime.patch": "16020b7d78450344b4e1bd09d33fc86c0da27489c968889f130dda0ceafcd858",
     "15-build.patch": "14b477974a5d3d9d888d1318c877370903eb26a46aebabd39f612bf08238f523",
+    "16-tests.patch": "563f984780cefbd1ea3a2e3a76b817b3b69ba03cbe4e1a89bb86fb30fdaac39f",
     ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
-    "series": "8b3235ed1fc877adc106c50b119c3cdba27d2c95c392595e6165809f11b44923",
-    "README.md": "de38108c70e164257be73a4fd591ec5d019959133d147f91529b672f896bca3e"
+    "series": "030a56bc31711fe06fc319366334b2760a6eed68f992fafdee1fee2d6bd29d0d",
+    "README.md": "c97769c8fdfdc66f7a71bf62e0e2f9a9a91e239e546790f655b94bda4108cb09"
   }
 }

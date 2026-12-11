@@ -10,6 +10,54 @@ index 26420c5a2e47abd68599d6d444d9698758bb4411..7d875572954da12fe903f5e76d925ec8
    'codex': 'Codex',
    'cursor': 'Cursor',
    'gemini': 'Gemini CLI',
+diff --git a/packages/conduit_markdown/lib/src/markdown_preprocessor.dart b/packages/conduit_markdown/lib/src/markdown_preprocessor.dart
+index c2ae4f35f12c25c240b8e942a5d813749741a057..e620c7e1cf5a1260ac8cc5c942bd52de57dc5e0a 100644
+--- a/packages/conduit_markdown/lib/src/markdown_preprocessor.dart
++++ b/packages/conduit_markdown/lib/src/markdown_preprocessor.dart
+@@ -397,7 +397,9 @@ class ConduitMarkdownPreprocessor {
+     // Ensure closing fences stand alone
+     output = output.replaceAllMapped(
+       _inlineClosingRegex,
+-      (match) => '${match[1]}\n```',
++      (match) => _closesInlineSpan(output, match.start + 1)
++          ? match[0]!
++          : '${match[1]}\n```',
+     );
+ 
+     // Auto-close unmatched fence
+@@ -410,6 +412,32 @@ class ConduitMarkdownPreprocessor {
+     return output;
+   }
+ 
++  /// Whether the triple-backtick run at [runStart], which ends its line,
++  /// closes an inline span: an odd number of runs of exactly three backticks
++  /// come before it on the line, and the line is not itself a fence line.
++  /// The rule ignores whether a fence is open, so it stays local to the line.
++  static bool _closesInlineSpan(String text, int runStart) {
++    var index = text.lastIndexOf('\n', runStart - 1) + 1;
++    while (index < runStart &&
++        (text.codeUnitAt(index) == 0x20 || text.codeUnitAt(index) == 0x09)) {
++      index += 1;
++    }
++    if (text.startsWith('```', index)) return false;
++    var runs = 0;
++    while (index < runStart) {
++      if (text.codeUnitAt(index) != 0x60) {
++        index += 1;
++        continue;
++      }
++      final start = index;
++      while (index < runStart && text.codeUnitAt(index) == 0x60) {
++        index += 1;
++      }
++      if (index - start == 3) runs += 1;
++    }
++    return runs.isOdd;
++  }
++
+   /// Models often write a numbered step followed directly by its details as
+   /// unindented bullets:
+   ///
 diff --git a/packages/conduit_markdown/lib/src/math_spans.dart b/packages/conduit_markdown/lib/src/math_spans.dart
 index b952d9d9f5f511255c22d19dfe7a9a4a2ec7813a..4c9885173a6384c9aeaa0079b7a368116ec178bc 100644
 --- a/packages/conduit_markdown/lib/src/math_spans.dart

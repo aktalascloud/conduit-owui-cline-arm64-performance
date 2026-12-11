@@ -1,9 +1,9 @@
 diff --git a/.avx1/PATCHES.json b/.avx1/PATCHES.json
 new file mode 100644
-index 0000000000000000000000000000000000000000..8731e38aae7f3ca51819c4f8cc28a1d98f1c308d
+index 0000000000000000000000000000000000000000..e27a501a6d429d212201107af0e7489788e22fde
 --- /dev/null
 +++ b/.avx1/PATCHES.json
-@@ -0,0 +1,150 @@
+@@ -0,0 +1,155 @@
 +[
 +  {
 +    "id": "APK-001",
@@ -152,6 +152,11 @@ index 0000000000000000000000000000000000000000..8731e38aae7f3ca51819c4f8cc28a1d9
 +    "id": "APK-1447-MATH",
 +    "description": "Skip LaTeX regex passes for missing delimiter markers. Include math tokenizer fixtures in the targeted Android CI run.",
 +    "url": "https://github.com/cogwheel0/conduit/pull/1447"
++  },
++  {
++    "id": "APK-1593",
++    "description": "Keep line-ending inline triple-backtick spans inline. Run the upstream preprocessor test cases in targeted CI.",
++    "url": "https://github.com/cogwheel0/conduit/pull/1593"
 +  }
 +]
 diff --git a/.avx1/measurements/latest.json b/.avx1/measurements/latest.json

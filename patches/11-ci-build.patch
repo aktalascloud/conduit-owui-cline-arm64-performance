@@ -1,9 +1,9 @@
 diff --git a/.avx1/build.py b/.avx1/build.py
 new file mode 100644
-index 0000000000000000000000000000000000000000..455eb8f8815a32703224d44b40f0f5399e995135
+index 0000000000000000000000000000000000000000..7038eec391076f3d1d34006322b75af04354293f
 --- /dev/null
 +++ b/.avx1/build.py
-@@ -0,0 +1,328 @@
+@@ -0,0 +1,329 @@
 +"""Build one exact source revision. Outputs contain no local configuration."""
 +from __future__ import annotations
 +import base64
@@ -179,6 +179,7 @@ index 0000000000000000000000000000000000000000..455eb8f8815a32703224d44b40f0f539
 +            'test/features/chat/voice_mode',
 +            'test/features/chat/widgets/chat_timeline_viewport_test.dart',
 +            'test/shared/widgets/markdown/markdown_compile_service_test.dart',
++            'test/shared/widgets/markdown/markdown_preprocessor_test.dart',
 +            'packages/conduit_markdown/test/math_spans_test.dart',
 +            'test/third_party/vad_iterator_test.dart',
 +            'test/third_party/vad_silero_v5_context_test.dart',
