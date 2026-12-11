@@ -146,5 +146,10 @@
     "id": "APK-1447-MATH",
     "description": "Skip LaTeX regex passes for missing delimiter markers. Include math tokenizer fixtures in the targeted Android CI run.",
     "url": "https://github.com/cogwheel0/conduit/pull/1447"
+  },
+  {
+    "id": "APK-1593",
+    "description": "Keep line-ending inline triple-backtick spans inline. Run the upstream preprocessor test cases in targeted CI.",
+    "url": "https://github.com/cogwheel0/conduit/pull/1593"
   }
 ]
