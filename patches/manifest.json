@@ -4,8 +4,8 @@
   "ownership": "applied-downstream-only",
   "project": "conduit",
   "upstream": "c1372fc9eead16c5cf2f2f2d5f508fae81f2552e",
-  "snapshot_source": "e61cc59e93c5a2f5a271f3c45f7ceba258b00440",
-  "downstream_tree_without_patches": "1e3e1a55a56ef101793901e1da73091c51bc4099",
+  "snapshot_source": "dbb28fb05a0f4f45fcabdcf4e154df5926f9de9f",
+  "downstream_tree_without_patches": "5c1fe9feb868dfa771e150b647341874352924a8",
   "groups": [
     {
       "patch": "01-vad-buffers.patch",
@@ -151,7 +151,17 @@
       "sha256": "506db73c851fba27c28c5b4fa5929e5e411a78ec0273b66fc2298a05307e8ef5"
     },
     {
-      "patch": "09-android-package.patch",
+      "patch": "09-android-streaming.patch",
+      "description": "Defer service stop until the latest Android foreground start arrives (#2142) / Устраняет сбой при быстром возврате в приложение, откладывая остановку фонового сервиса до завершения запуска.",
+      "paths": [
+        "android/app/src/main/kotlin/app/cogwheel/conduit/BackgroundStreamingHandler.kt",
+        "android/app/src/main/kotlin/app/cogwheel/conduit/MainActivity.kt",
+        "android/app/src/test/kotlin/app/cogwheel/conduit/BackgroundStreamingServiceStopTest.kt"
+      ],
+      "sha256": "fe0f8592d91bc434abc68697d98c2d6d106bed09684d0f59d417e0c41e55eca9"
+    },
+    {
+      "patch": "10-android-package.patch",
       "description": "Configure signed ARM64 Android package, manifests and Dart dependency locks / Настраивает подпись и сборку ARM64 APK, манифесты и фиксированные Dart-зависимости.",
       "paths": [
         "android/app/build.gradle.kts",
@@ -163,7 +173,7 @@
       "sha256": "ee00286a194d4b6516e7e07060b6d1eb159b265eeb7034c4844e5d3e47a932e3"
     },
     {
-      "patch": "10-portable-install.patch",
+      "patch": "11-portable-install.patch",
       "description": "Provide portable build commands and the fork installer / Добавляет команды переносимой сборки и установщик.",
       "paths": [
         ".avx1/Install.cmd",
@@ -174,7 +184,7 @@
       "sha256": "a5f4c34a7c7c47f8f56c4bebdee4b03422237c66a6b0445f57c1f5d3aceeb4c9"
     },
     {
-      "patch": "11-ci-build.patch",
+      "patch": "12-ci-build.patch",
       "description": "Pin toolchains and package inputs, and run the fork build and publication checks / Закрепляет инструменты и входы сборки, запускает проверки пакетов и публикации.",
       "paths": [
         ".avx1/build.py",
@@ -189,10 +199,10 @@
         ".github/workflows/avx1-build.yml",
         ".gitignore"
       ],
-      "sha256": "a4753be8e4d8b42c2aed74bdc691688b670ca3177bd277f58218b0e4d5f75a69"
+      "sha256": "b64ea3f3bd19968e98712fc2481086b1db451ffecee0e521343e4c84bc446a67"
     },
     {
-      "patch": "12-project-docs.patch",
+      "patch": "13-project-docs.patch",
       "description": "Document fork setup, support and license terms / Описывает установку, поддержку и условия лицензирования форка.",
       "paths": [
         "README.md"
@@ -200,7 +210,7 @@
       "sha256": "7585cb75b88908bc301e5982a401a877077b74628ecc1c5aeebe3fb0ef9e3616"
     },
     {
-      "patch": "13-fork-records.patch",
+      "patch": "14-fork-records.patch",
       "description": "Record fork changes, upstream reviews and qualification measurements / Хранит журнал изменений, разбор upstream и результаты проверок.",
       "paths": [
         ".avx1/PATCHES.json",
@@ -209,7 +219,7 @@
       "sha256": "6bd578ae257f6c194d5677bcf32af93ee2d51d63d906479af652bdc776e05820"
     },
     {
-      "patch": "14-runtime.patch",
+      "patch": "15-runtime.patch",
       "description": "Local runtime, integration, security, dependency and platform adaptations / Наши изменения работы, интеграций, безопасности и платформ.",
       "paths": [
         "packages/conduit_core/lib/features/terminal/models/terminal_agent_model.dart",
@@ -219,7 +229,7 @@
       "sha256": "16020b7d78450344b4e1bd09d33fc86c0da27489c968889f130dda0ceafcd858"
     },
     {
-      "patch": "15-build.patch",
+      "patch": "16-build.patch",
       "description": "Our reproducible build, toolchain and CI recipes / Наши сборочные рецепты, toolchain и CI.",
       "paths": [
         ".avx1/check_removed_integration.py"
@@ -227,7 +237,7 @@
       "sha256": "14b477974a5d3d9d888d1318c877370903eb26a46aebabd39f612bf08238f523"
     },
     {
-      "patch": "16-tests.patch",
+      "patch": "17-tests.patch",
       "description": "Our regressions and adaptations of upstream fixtures / Наши регрессии и адаптации тестов.",
       "paths": [
         "test/shared/widgets/markdown/markdown_preprocessor_test.dart"
@@ -244,16 +254,17 @@
     "06-chat-persistence.patch": "8038d84f8606bc60a755585286a647efc786dcd0e36cb13e9c1277cafadef7a5",
     "07-localization.patch": "47c248d21688f178787aedb452ae3c57564731024b4a65ae290353214d832f8b",
     "08-arm64-native.patch": "506db73c851fba27c28c5b4fa5929e5e411a78ec0273b66fc2298a05307e8ef5",
-    "09-android-package.patch": "ee00286a194d4b6516e7e07060b6d1eb159b265eeb7034c4844e5d3e47a932e3",
-    "10-portable-install.patch": "a5f4c34a7c7c47f8f56c4bebdee4b03422237c66a6b0445f57c1f5d3aceeb4c9",
-    "11-ci-build.patch": "a4753be8e4d8b42c2aed74bdc691688b670ca3177bd277f58218b0e4d5f75a69",
-    "12-project-docs.patch": "7585cb75b88908bc301e5982a401a877077b74628ecc1c5aeebe3fb0ef9e3616",
-    "13-fork-records.patch": "6bd578ae257f6c194d5677bcf32af93ee2d51d63d906479af652bdc776e05820",
-    "14-runtime.patch": "16020b7d78450344b4e1bd09d33fc86c0da27489c968889f130dda0ceafcd858",
-    "15-build.patch": "14b477974a5d3d9d888d1318c877370903eb26a46aebabd39f612bf08238f523",
-    "16-tests.patch": "563f984780cefbd1ea3a2e3a76b817b3b69ba03cbe4e1a89bb86fb30fdaac39f",
+    "09-android-streaming.patch": "fe0f8592d91bc434abc68697d98c2d6d106bed09684d0f59d417e0c41e55eca9",
+    "10-android-package.patch": "ee00286a194d4b6516e7e07060b6d1eb159b265eeb7034c4844e5d3e47a932e3",
+    "11-portable-install.patch": "a5f4c34a7c7c47f8f56c4bebdee4b03422237c66a6b0445f57c1f5d3aceeb4c9",
+    "12-ci-build.patch": "b64ea3f3bd19968e98712fc2481086b1db451ffecee0e521343e4c84bc446a67",
+    "13-project-docs.patch": "7585cb75b88908bc301e5982a401a877077b74628ecc1c5aeebe3fb0ef9e3616",
+    "14-fork-records.patch": "6bd578ae257f6c194d5677bcf32af93ee2d51d63d906479af652bdc776e05820",
+    "15-runtime.patch": "16020b7d78450344b4e1bd09d33fc86c0da27489c968889f130dda0ceafcd858",
+    "16-build.patch": "14b477974a5d3d9d888d1318c877370903eb26a46aebabd39f612bf08238f523",
+    "17-tests.patch": "563f984780cefbd1ea3a2e3a76b817b3b69ba03cbe4e1a89bb86fb30fdaac39f",
     ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
-    "series": "030a56bc31711fe06fc319366334b2760a6eed68f992fafdee1fee2d6bd29d0d",
-    "README.md": "c97769c8fdfdc66f7a71bf62e0e2f9a9a91e239e546790f655b94bda4108cb09"
+    "series": "625f644e886b0e00a3df5ebb84743448a00df7f563c82809e8e1809dbfb17f33",
+    "README.md": "8750b7c53172555a73782a77692307a53ad4911e82d0e5f7f67949ffc2a61076"
   }
 }

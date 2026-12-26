@@ -1,9 +1,9 @@
 diff --git a/.avx1/build.py b/.avx1/build.py
 new file mode 100644
-index 0000000000000000000000000000000000000000..7038eec391076f3d1d34006322b75af04354293f
+index 0000000000000000000000000000000000000000..9bada96e11a7c8436eb284d5f4e960ae18d62618
 --- /dev/null
 +++ b/.avx1/build.py
-@@ -0,0 +1,329 @@
+@@ -0,0 +1,333 @@
 +"""Build one exact source revision. Outputs contain no local configuration."""
 +from __future__ import annotations
 +import base64
@@ -255,6 +255,10 @@ index 0000000000000000000000000000000000000000..7038eec391076f3d1d34006322b75af0
 +    apk = ROOT / "build/app/outputs/flutter-apk/app-arm64-v8a-release.apk"
 +    if not apk.is_file():
 +        raise RuntimeError("ARM64 APK missing")
++    run('bash', 'gradlew', '--build-cache', ':app:testDebugUnitTest',
++        '--tests', 'app.cogwheel.conduit.BackgroundStreamingServiceStopTest',
++        '-Ptarget-platform=android-arm64', cwd=ROOT/'android', env=environment)
++    manifest['streaming_service_test'] = 'Robolectric background start/stop passed'
 +    manifest['native_arm64'] = native_inventory(apk,native_receipt)
 +    sdk = Path(os.environ.get("ANDROID_SDK_ROOT") or os.environ["ANDROID_HOME"])
 +    apksigner = sorted((sdk / "build-tools").glob("*/apksigner"))[-1]
