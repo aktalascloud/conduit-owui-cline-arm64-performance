@@ -249,6 +249,10 @@ def build_conduit(package, manifest, channel):
     apk = ROOT / "build/app/outputs/flutter-apk/app-arm64-v8a-release.apk"
     if not apk.is_file():
         raise RuntimeError("ARM64 APK missing")
+    run('bash', 'gradlew', '--build-cache', ':app:testDebugUnitTest',
+        '--tests', 'app.cogwheel.conduit.BackgroundStreamingServiceStopTest',
+        '-Ptarget-platform=android-arm64', cwd=ROOT/'android', env=environment)
+    manifest['streaming_service_test'] = 'Robolectric background start/stop passed'
     manifest['native_arm64'] = native_inventory(apk,native_receipt)
     sdk = Path(os.environ.get("ANDROID_SDK_ROOT") or os.environ["ANDROID_HOME"])
     apksigner = sorted((sdk / "build-tools").glob("*/apksigner"))[-1]
