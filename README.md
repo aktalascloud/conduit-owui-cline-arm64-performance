@@ -1,13 +1,29 @@
-# Conduit · Open WebUI · ARM64
+# Conduit · Open WebUI · Android ARM64
 
-[Русский](#русский) · [Release / Скачать](https://github.com/aktalascloud/conduit-owui-cline-arm64-performance/releases/latest) · [Applied patches / Патчи](patches/README.md) · [Upstream](https://github.com/cogwheel0/conduit)
-
-Open WebUI client with Russian localization, voice avatars and optimized native Android libraries. Install the signed ARM64 APK and connect to your server. Build with Python 3.12+, Git and GitHub CLI using `Build.cmd status` and `Build.cmd build`.
-
-Flutter release AOT and R8. SQLite, dartjni and ONNX Runtime/JNI use O3 ARMv8-A ThinLTO. Application ID and signing identity support upgrades. Keep credentials and model weights outside this checkout. Phone speed is unmeasured.
+[Скачать · Download](https://github.com/aktalascloud/conduit-owui-cline-arm64-performance/releases/latest) · [English](#english) · [Патчи · Patches](patches/README.md) · [Upstream](https://github.com/cogwheel0/conduit) · [License](LICENSE)
 
 ## Русский
 
-Клиент Open WebUI с русским интерфейсом, голосовыми VRM и дополнительными провайдерами. Установите подписанный APK ARM64 и подключитесь к своему серверу. Для сборки нужны Python 3.12+, Git и GitHub CLI. Выполните `Build.cmd status` и `Build.cmd build`.
+Установите подписанный APK для ARM64 и подключитесь к своему серверу WebUI. Сохранены ID приложения `io.github.aktalascloud.conduit` и подпись для обновлений.
 
-Flutter release AOT и R8. SQLite, dartjni и ONNX Runtime/JNI собраны с O3 ARMv8-A ThinLTO. ID и подпись APK сохраняются для обновления приложения. Данные и ключи храните отдельно. Скорость на телефоне не измерена.
+- Голосовые VRM, ограничение памяти текстур, повторное использование аудиобуферов.
+- Синхронизация и очередь чатов, формулы Markdown, обработка возврата из фона во время стриминга.
+- Flutter AOT и R8. Нативные SQLite, dartjni и ONNX Runtime/JNI собраны с O3 и ThinLTO для ARMv8-A. Проверка на телефоне отложена.
+
+## English
+
+Install the signed ARM64 APK and connect to your WebUI server. The app ID and signing identity support upgrades.
+
+The fork adds bounded VRM textures, reusable voice buffers, chat queue and sync fixes, Markdown math handling and safer foreground streaming. Flutter uses release AOT and R8. SQLite, dartjni and ONNX Runtime/JNI target ARMv8-A with O3 and ThinLTO. Device testing is deferred.
+
+## Сборка · Build
+
+Python 3.12+, Git, GitHub CLI · `Build.cmd status` → `Build.cmd build`
+
+Патчи уже применены. Для воспроизведения начните с [официальной базы](https://github.com/cogwheel0/conduit/tree/c1372fc9eead16c5cf2f2f2d5f508fae81f2552e) и следуйте [порядку](patches/series). [Манифест](patches/manifest.json) содержит пути и SHA-256.
+
+Patches are already applied. Replay [series](patches/series) only on the pinned upstream commit. The manifest lists files and checksums.
+
+[Проверенный релиз · Verified release](https://github.com/aktalascloud/conduit-owui-cline-arm64-performance/releases/tag/daily-20261226-0c8d9975) · [Source 0c8d99759](https://github.com/aktalascloud/conduit-owui-cline-arm64-performance/tree/0c8d99759f3041ba2b46d623b362a45e28eaff66) · [CI](https://github.com/aktalascloud/conduit-owui-cline-arm64-performance/actions/runs/51905821540)
+
+SHA-256 · `cf3ce7f16aca0e3ee0d62feacff037173eb57e1f72922256fffe100b8b98481b`
