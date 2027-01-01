@@ -4,8 +4,8 @@
   "ownership": "applied-downstream-only",
   "project": "conduit",
   "upstream": "c1372fc9eead16c5cf2f2f2d5f508fae81f2552e",
-  "snapshot_source": "dbb28fb05a0f4f45fcabdcf4e154df5926f9de9f",
-  "downstream_tree_without_patches": "5c1fe9feb868dfa771e150b647341874352924a8",
+  "snapshot_source": "ac99ca28e19a1f04504dab4098cd2a556936c3a0",
+  "downstream_tree_without_patches": "ef53687b3ccd705196ee8f1db73d9895c7a4b3cb",
   "groups": [
     {
       "patch": "01-vad-buffers.patch",
@@ -151,7 +151,26 @@
       "sha256": "506db73c851fba27c28c5b4fa5929e5e411a78ec0273b66fc2298a05307e8ef5"
     },
     {
-      "patch": "09-android-streaming.patch",
+      "patch": "09-markdown.patch",
+      "description": "Handle inline fences and TeX spans with their regression tests / Обрабатывает встроенные блоки Markdown и формулы TeX, включает проверки.",
+      "paths": [
+        "packages/conduit_markdown/lib/src/markdown_preprocessor.dart",
+        "packages/conduit_markdown/lib/src/math_spans.dart",
+        "test/shared/widgets/markdown/markdown_preprocessor_test.dart"
+      ],
+      "sha256": "7def758437251e103bc2d647e95badc3ef95dbca5205ae0e456ab65631e6c57f"
+    },
+    {
+      "patch": "10-terminal-providers.patch",
+      "description": "Remove the Cline entry and check the dependency boundary / Убирает пункт Cline и проверяет отсутствие его зависимостей.",
+      "paths": [
+        ".avx1/check_removed_integration.py",
+        "packages/conduit_core/lib/features/terminal/models/terminal_agent_model.dart"
+      ],
+      "sha256": "19291b93a58c7814c9b3ca56160b4fbea07fc6c38daab6221b996d5283fa101e"
+    },
+    {
+      "patch": "11-android-streaming.patch",
       "description": "Defer service stop until the latest Android foreground start arrives (#2142) / Устраняет сбой при быстром возврате в приложение, откладывая остановку фонового сервиса до завершения запуска.",
       "paths": [
         "android/app/src/main/kotlin/app/cogwheel/conduit/BackgroundStreamingHandler.kt",
@@ -161,7 +180,7 @@
       "sha256": "fe0f8592d91bc434abc68697d98c2d6d106bed09684d0f59d417e0c41e55eca9"
     },
     {
-      "patch": "10-android-package.patch",
+      "patch": "12-android-package.patch",
       "description": "Configure signed ARM64 Android package, manifests and Dart dependency locks / Настраивает подпись и сборку ARM64 APK, манифесты и фиксированные Dart-зависимости.",
       "paths": [
         "android/app/build.gradle.kts",
@@ -173,7 +192,7 @@
       "sha256": "ee00286a194d4b6516e7e07060b6d1eb159b265eeb7034c4844e5d3e47a932e3"
     },
     {
-      "patch": "11-portable-install.patch",
+      "patch": "13-portable-install.patch",
       "description": "Provide portable build commands and the fork installer / Добавляет команды переносимой сборки и установщик.",
       "paths": [
         ".avx1/Install.cmd",
@@ -184,7 +203,7 @@
       "sha256": "a5f4c34a7c7c47f8f56c4bebdee4b03422237c66a6b0445f57c1f5d3aceeb4c9"
     },
     {
-      "patch": "12-ci-build.patch",
+      "patch": "14-ci-build.patch",
       "description": "Pin toolchains and package inputs, and run the fork build and publication checks / Закрепляет инструменты и входы сборки, запускает проверки пакетов и публикации.",
       "paths": [
         ".avx1/build.py",
@@ -202,47 +221,21 @@
       "sha256": "b64ea3f3bd19968e98712fc2481086b1db451ffecee0e521343e4c84bc446a67"
     },
     {
-      "patch": "13-project-docs.patch",
-      "description": "Document fork setup, support and license terms / Описывает установку, поддержку и условия лицензирования форка.",
-      "paths": [
-        "README.md"
-      ],
-      "sha256": "7585cb75b88908bc301e5982a401a877077b74628ecc1c5aeebe3fb0ef9e3616"
-    },
-    {
-      "patch": "14-fork-records.patch",
-      "description": "Record fork changes, upstream reviews and qualification measurements / Хранит журнал изменений, разбор upstream и результаты проверок.",
+      "patch": "15-project-docs.patch",
+      "description": "Setup, license and packaged index of applied patches / Инструкции, лицензия и указатель на патчи в пакете.",
       "paths": [
         ".avx1/PATCHES.json",
+        "README.md"
+      ],
+      "sha256": "5905cb73e985ac6ba387e72459329ae1157bb3cefd5fa39feafb0da839dc3607"
+    },
+    {
+      "patch": "16-measurement-records.patch",
+      "description": "Archived measurements only, excluded from runtime / Архив замеров. Не меняет работу приложения.",
+      "paths": [
         ".avx1/measurements/latest.json"
       ],
-      "sha256": "6bd578ae257f6c194d5677bcf32af93ee2d51d63d906479af652bdc776e05820"
-    },
-    {
-      "patch": "15-runtime.patch",
-      "description": "Local runtime, integration, security, dependency and platform adaptations / Наши изменения работы, интеграций, безопасности и платформ.",
-      "paths": [
-        "packages/conduit_core/lib/features/terminal/models/terminal_agent_model.dart",
-        "packages/conduit_markdown/lib/src/markdown_preprocessor.dart",
-        "packages/conduit_markdown/lib/src/math_spans.dart"
-      ],
-      "sha256": "16020b7d78450344b4e1bd09d33fc86c0da27489c968889f130dda0ceafcd858"
-    },
-    {
-      "patch": "16-build.patch",
-      "description": "Our reproducible build, toolchain and CI recipes / Наши сборочные рецепты, toolchain и CI.",
-      "paths": [
-        ".avx1/check_removed_integration.py"
-      ],
-      "sha256": "14b477974a5d3d9d888d1318c877370903eb26a46aebabd39f612bf08238f523"
-    },
-    {
-      "patch": "17-tests.patch",
-      "description": "Our regressions and adaptations of upstream fixtures / Наши регрессии и адаптации тестов.",
-      "paths": [
-        "test/shared/widgets/markdown/markdown_preprocessor_test.dart"
-      ],
-      "sha256": "563f984780cefbd1ea3a2e3a76b817b3b69ba03cbe4e1a89bb86fb30fdaac39f"
+      "sha256": "bc0f28167bc377a69ed268618bdfb0ce189029d528adaa9bf4e571b73a793773"
     }
   ],
   "files": {
@@ -254,17 +247,16 @@
     "06-chat-persistence.patch": "8038d84f8606bc60a755585286a647efc786dcd0e36cb13e9c1277cafadef7a5",
     "07-localization.patch": "47c248d21688f178787aedb452ae3c57564731024b4a65ae290353214d832f8b",
     "08-arm64-native.patch": "506db73c851fba27c28c5b4fa5929e5e411a78ec0273b66fc2298a05307e8ef5",
-    "09-android-streaming.patch": "fe0f8592d91bc434abc68697d98c2d6d106bed09684d0f59d417e0c41e55eca9",
-    "10-android-package.patch": "ee00286a194d4b6516e7e07060b6d1eb159b265eeb7034c4844e5d3e47a932e3",
-    "11-portable-install.patch": "a5f4c34a7c7c47f8f56c4bebdee4b03422237c66a6b0445f57c1f5d3aceeb4c9",
-    "12-ci-build.patch": "b64ea3f3bd19968e98712fc2481086b1db451ffecee0e521343e4c84bc446a67",
-    "13-project-docs.patch": "7585cb75b88908bc301e5982a401a877077b74628ecc1c5aeebe3fb0ef9e3616",
-    "14-fork-records.patch": "6bd578ae257f6c194d5677bcf32af93ee2d51d63d906479af652bdc776e05820",
-    "15-runtime.patch": "16020b7d78450344b4e1bd09d33fc86c0da27489c968889f130dda0ceafcd858",
-    "16-build.patch": "14b477974a5d3d9d888d1318c877370903eb26a46aebabd39f612bf08238f523",
-    "17-tests.patch": "563f984780cefbd1ea3a2e3a76b817b3b69ba03cbe4e1a89bb86fb30fdaac39f",
+    "09-markdown.patch": "7def758437251e103bc2d647e95badc3ef95dbca5205ae0e456ab65631e6c57f",
+    "10-terminal-providers.patch": "19291b93a58c7814c9b3ca56160b4fbea07fc6c38daab6221b996d5283fa101e",
+    "11-android-streaming.patch": "fe0f8592d91bc434abc68697d98c2d6d106bed09684d0f59d417e0c41e55eca9",
+    "12-android-package.patch": "ee00286a194d4b6516e7e07060b6d1eb159b265eeb7034c4844e5d3e47a932e3",
+    "13-portable-install.patch": "a5f4c34a7c7c47f8f56c4bebdee4b03422237c66a6b0445f57c1f5d3aceeb4c9",
+    "14-ci-build.patch": "b64ea3f3bd19968e98712fc2481086b1db451ffecee0e521343e4c84bc446a67",
+    "15-project-docs.patch": "5905cb73e985ac6ba387e72459329ae1157bb3cefd5fa39feafb0da839dc3607",
+    "16-measurement-records.patch": "bc0f28167bc377a69ed268618bdfb0ce189029d528adaa9bf4e571b73a793773",
     ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
-    "series": "625f644e886b0e00a3df5ebb84743448a00df7f563c82809e8e1809dbfb17f33",
-    "README.md": "8750b7c53172555a73782a77692307a53ad4911e82d0e5f7f67949ffc2a61076"
+    "series": "ba0cd7b691aeadfdf032c785ff67826289026d1fc671f022213fb36e374ad5ef",
+    "README.md": "57b7a3c3486c2a7c4d58ac3f4daa5808ef309503b081f872c580c1de5bda0990"
   }
 }

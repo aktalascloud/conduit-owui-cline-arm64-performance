@@ -1,10 +1,23 @@
+diff --git a/.avx1/PATCHES.json b/.avx1/PATCHES.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..2042aa8286ea53ba8498e05bea8236d6ee4bc246
+--- /dev/null
++++ b/.avx1/PATCHES.json
+@@ -0,0 +1,7 @@
++[
++  {
++    "id": "series",
++    "description": "Use patches/series at the source commit in manifest.json. Порядок применения указан в patches/series на коммите сборки из manifest.json.",
++    "url": "https://github.com/aktalascloud/conduit-owui-cline-arm64-performance/tree/avx1/patches"
++  }
++]
 diff --git a/README.md b/README.md
-index 8725a352d5214db044df9bdb396fe9a0fb1501c5..30468c8210acd5484d424346e759e54df05d69bf 100644
+index 8725a352d5214db044df9bdb396fe9a0fb1501c5..4c73a11f49af49465b2d1d950613147744f7063b 100644
 --- a/README.md
 +++ b/README.md
-@@ -1,391 +1,13 @@
+@@ -1,391 +1,29 @@
 -<h1 align="center">Conduit</h1>
-+# Conduit · Open WebUI · ARM64
++# Conduit · Open WebUI · Android ARM64
  
 -<p align="center">
 -  <img
@@ -14,12 +27,12 @@ index 8725a352d5214db044df9bdb396fe9a0fb1501c5..30468c8210acd5484d424346e759e54d
 -    height="96"
 -  />
 -</p>
-+[Русский](#русский) · [Release / Скачать](https://github.com/aktalascloud/conduit-owui-cline-arm64-performance/releases/latest) · [Applied patches / Патчи](patches/README.md) · [Upstream](https://github.com/cogwheel0/conduit)
++[Скачать · Download](https://github.com/aktalascloud/conduit-owui-cline-arm64-performance/releases/latest) · [English](#english) · [Патчи · Patches](patches/README.md) · [Upstream](https://github.com/cogwheel0/conduit) · [License](LICENSE)
  
 -<p align="center">
 -  <strong>A native mobile client for Open WebUI, your own model endpoints, and self-hosted agents.</strong>
 -</p>
-+Open WebUI client with Russian localization, voice avatars and optimized native Android libraries. Install the signed ARM64 APK and connect to your server. Build with Python 3.12+, Git and GitHub CLI using `Build.cmd status` and `Build.cmd build`.
++## Русский
  
 -<p align="center">
 -  <img
@@ -35,7 +48,7 @@ index 8725a352d5214db044df9bdb396fe9a0fb1501c5..30468c8210acd5484d424346e759e54d
 -    src="https://img.shields.io/badge/License-GPL%203.0-16A34A"
 -  />
 -</p>
-+Flutter release AOT and R8. SQLite, dartjni and ONNX Runtime/JNI use O3 ARMv8-A ThinLTO. Application ID and signing identity support upgrades. Keep credentials and model weights outside this checkout. Phone speed is unmeasured.
++Установите подписанный APK для ARM64 и подключитесь к своему серверу WebUI. Сохранены ID приложения `io.github.aktalascloud.conduit` и подпись для обновлений.
  
 -<p align="center">
 -  <a href="https://play.google.com/store/apps/details?id=app.cogwheel.conduit">
@@ -55,7 +68,9 @@ index 8725a352d5214db044df9bdb396fe9a0fb1501c5..30468c8210acd5484d424346e759e54d
 -    />
 -  </a>
 -</p>
-+## Русский
++- Голосовые VRM, ограничение памяти текстур, повторное использование аудиобуферов.
++- Синхронизация и очередь чатов, формулы Markdown, обработка возврата из фона во время стриминга.
++- Flutter AOT и R8. Нативные SQLite, dartjni и ONNX Runtime/JNI собраны с O3 и ThinLTO для ARMv8-A. Проверка на телефоне отложена.
  
 -<p align="center">
 -  <a href="https://vercel.com/blog/vercel-open-source-program-fall-2025-cohort#conduit">
@@ -82,7 +97,7 @@ index 8725a352d5214db044df9bdb396fe9a0fb1501c5..30468c8210acd5484d424346e759e54d
 -    />
 -  </a>
 -</p>
-+Клиент Open WebUI с русским интерфейсом, голосовыми VRM и дополнительными провайдерами. Установите подписанный APK ARM64 и подключитесь к своему серверу. Для сборки нужны Python 3.12+, Git и GitHub CLI. Выполните `Build.cmd status` и `Build.cmd build`.
++## English
  
 -<p align="center">
 -  <a href="#ways-to-connect">Connect</a> ·
@@ -92,9 +107,11 @@ index 8725a352d5214db044df9bdb396fe9a0fb1501c5..30468c8210acd5484d424346e759e54d
 -  <a href="#privacy">Privacy</a> ·
 -  <a href="docs/BUILDING.md">Build from Source</a>
 -</p>
--
++Install the signed ARM64 APK and connect to your WebUI server. The app ID and signing identity support upgrades.
+ 
 -<br>
--
++The fork adds bounded VRM textures, reusable voice buffers, chat queue and sync fixes, Markdown math handling and safer foreground streaming. Flutter uses release AOT and R8. SQLite, dartjni and ONNX Runtime/JNI target ARMv8-A with O3 and ThinLTO. Device testing is deferred.
+ 
 -<p align="center">
 -  <img
 -    src="https://github.com/user-attachments/assets/8531f859-a2c4-4e61-877e-9885d1413f4e"
@@ -102,20 +119,25 @@ index 8725a352d5214db044df9bdb396fe9a0fb1501c5..30468c8210acd5484d424346e759e54d
 -    width="360"
 -  />
 -</p>
--
++## Сборка · Build
+ 
 -<br>
--
++Python 3.12+, Git, GitHub CLI · `Build.cmd status` → `Build.cmd build`
+ 
 -Open WebUI is excellent on the desktop. On mobile it breaks down at the edges:
 -authentication behind a reverse proxy, streaming that drops when the app
 -backgrounds, getting a screenshot into a prompt, starting a chat from the home
 -screen. Conduit is a real Flutter app built to close that gap, and as of 4.0 it
 -works with or without an Open WebUI server at all.
--
++Патчи уже применены. Для воспроизведения начните с [официальной базы](https://github.com/cogwheel0/conduit/tree/c1372fc9eead16c5cf2f2f2d5f508fae81f2552e) и следуйте [порядку](patches/series). [Манифест](patches/manifest.json) содержит пути и SHA-256.
+ 
 -Your chats live on your device first. Nothing routes through a backend the
 -maintainer operates.
--
++Patches are already applied. Replay [series](patches/series) only on the pinned upstream commit. The manifest lists files and checksums.
+ 
 -## Ways to connect
--
++[Проверенный релиз · Verified release](https://github.com/aktalascloud/conduit-owui-cline-arm64-performance/releases/tag/daily-20261226-0c8d9975) · [Source 0c8d99759](https://github.com/aktalascloud/conduit-owui-cline-arm64-performance/tree/0c8d99759f3041ba2b46d623b362a45e28eaff66) · [CI](https://github.com/aktalascloud/conduit-owui-cline-arm64-performance/actions/runs/51905821540)
+ 
 -On first launch Conduit asks how you want to connect. Pick one, add the others
 -later, and skip any sign-in you don't need.
 -
@@ -400,4 +422,4 @@ index 8725a352d5214db044df9bdb396fe9a0fb1501c5..30468c8210acd5484d424346e759e54d
 -Released under the [GPL-3.0 License](LICENSE).
 -
 -Conduit is an independent client and is not affiliated with Open WebUI.
-+Flutter release AOT и R8. SQLite, dartjni и ONNX Runtime/JNI собраны с O3 ARMv8-A ThinLTO. ID и подпись APK сохраняются для обновления приложения. Данные и ключи храните отдельно. Скорость на телефоне не измерена.
++SHA-256 · `cf3ce7f16aca0e3ee0d62feacff037173eb57e1f72922256fffe100b8b98481b`
